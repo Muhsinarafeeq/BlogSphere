@@ -1,0 +1,170 @@
+
+{% extends "base.html" %}
+
+{% block title %}Notifications | BlogSphere{% endblock %}
+
+{% block extra_css %}
+<style>
+    .notifications-container {
+        max-width: 850px;
+        margin: 50px auto;
+        padding: 20px;
+    }
+
+    .notifications-header {
+        margin-bottom: 35px;
+    }
+
+    .notifications-header h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 38px;
+        color: var(--text);
+    }
+
+    .notifications-header p {
+        color: var(--muted);
+        margin-top: 10px;
+    }
+
+    .notification-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 22px;
+        margin-bottom: 15px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        transition: 0.3s;
+    }
+
+    .notification-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .notification-card.unread {
+        border-left: 4px solid #c0c0c0;
+    }
+
+    .notification-icon {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #30303a;
+        font-size: 20px;
+    }
+
+    .notification-message {
+        color: var(--text);
+        line-height: 1.7;
+    }
+
+    .notification-message a {
+        color: var(--text);
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .notification-message a:hover {
+        text-decoration: underline;
+    }
+
+    .notification-time {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .empty-notifications {
+        text-align: center;
+        padding: 65px 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        color: var(--muted);
+    }
+
+    .empty-notifications h2 {
+        color: var(--text);
+        margin-bottom: 12px;
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="notifications-container">
+
+    <div class="notifications-header">
+
+        <h1>Notifications</h1>
+
+        <p>
+            You have {{ unread_count }} unread notification(s).
+        </p>
+
+    </div>
+
+
+    {% for notification in notifications %}
+
+        <div class="notification-card
+                    {% if not notification.is_read %}unread{% endif %}">
+
+            <div class="notification-icon">
+
+                {% if notification.notification_type == 'like' %}
+                    ❤️
+                {% elif notification.notification_type == 'comment' %}
+                    💬
+                {% endif %}
+
+            </div>
+
+            <div>
+
+                <div class="notification-message">
+
+                    {{ notification.message }}
+
+                    <br>
+
+                    <a href="{% url 'blog_detail' notification.blog.id %}">
+                        View Blog →
+                    </a>
+
+                </div>
+
+                <span class="notification-time">
+                    {{ notification.created_at|date:"d M Y, h:i A" }}
+                </span>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-notifications">
+
+            <h2>You're all caught up!</h2>
+
+            <p>
+                You don't have any notifications yet.
+                When someone likes or comments on your blogs,
+                you'll see it here.
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

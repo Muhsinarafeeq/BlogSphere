@@ -1,0 +1,62 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Bookmarks - BlogSphere{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h1>My Bookmarks</h1>
+    <p>All the stories you have saved for later.</p>
+
+    <div class="row mt-4">
+
+        {% for bookmark in bookmarks %}
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card p-3">
+
+                    {% if bookmark.blog.image %}
+                        <img
+                            src="{{ bookmark.blog.image.url }}"
+                            class="img-fluid rounded mb-3"
+                            alt="{{ bookmark.blog.title }}"
+                        >
+                    {% endif %}
+
+                    <h4>{{ bookmark.blog.title }}</h4>
+
+                    <p>
+                        By {{ bookmark.blog.author.username }}
+                    </p>
+
+                    <a href="{% url 'blog_detail' bookmark.blog.id %}">
+                        Read Blog
+                    </a>
+
+                    <form method="POST"
+                          action="{% url 'toggle_bookmark' bookmark.blog.id %}">
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-outline-danger mt-3">
+                            Remove Bookmark
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>You haven't bookmarked any blogs yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

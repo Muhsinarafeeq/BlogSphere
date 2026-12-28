@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | BlogSphere</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            background: #101114;
+            color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            background: #191a1f;
+            border: 1px solid #303137;
+            border-radius: 18px;
+            padding: 45px 40px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 13px;
+            letter-spacing: 5px;
+            font-weight: 700;
+            color: #c5c7cc;
+            margin-bottom: 40px;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .heading p {
+            font-size: 14px;
+            color: #9699a3;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            color: #d0d1d5;
+            font-weight: 600;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 15px;
+            background: #222329;
+            border: 1px solid #3a3b43;
+            border-radius: 9px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #bfc2ca;
+            box-shadow: 0 0 0 3px rgba(192,192,192,0.08);
+        }
+
+        .input-wrapper input::placeholder {
+            color: #777983;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #bfc2ca;
+            cursor: pointer;
+            font-size: 12px;
+            width: auto;
+            padding: 5px;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            background: #d0d1d5;
+            color: #111216;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .login-button:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            background: #382326;
+            color: #ffb8b8;
+            border: 1px solid #754047;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 13px;
+            color: #9699a3;
+        }
+
+        .register-link a {
+            color: #ffffff;
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 4px;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #696c75;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 35px 23px;
+            }
+
+            .heading h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">
+        BLOG<span>SPHERE</span>
+    </div>
+
+    <div class="heading">
+        <h1>Welcome Back</h1>
+        <p>Sign in to continue your reading and writing journey.</p>
+    </div>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="username">Username</label>
+
+            <div class="input-wrapper">
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+
+            <div class="input-wrapper">
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required>
+
+                <button
+                    type="button"
+                    class="password-toggle"
+                    onclick="togglePassword()"
+                    id="toggleButton">
+                    SHOW
+                </button>
+            </div>
+        </div>
+
+        <button type="submit" class="login-button">
+            Sign In
+        </button>
+
+    </form>
+
+    <div class="register-link">
+        Don't have an account?
+        <a href="{% url 'register' %}">Create Account</a>
+    </div>
+
+    <div class="footer">
+        © 2026 BLOGSPHERE · ALL RIGHTS RESERVED
+    </div>
+
+</div>
+
+<script>
+    function togglePassword() {
+        const password = document.getElementById("password");
+        const button = document.getElementById("toggleButton");
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "HIDE";
+        } else {
+            password.type = "password";
+            button.textContent = "SHOW";
+        }
+    }
+</script>
+
+</body>
+</html>

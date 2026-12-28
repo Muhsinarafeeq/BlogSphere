@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - BlogSphere</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5ff;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .blog-card {
+            background: white;
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            margin: 5px 3px;
+        }
+
+        .approve {
+            background: green;
+        }
+
+        .reject {
+            background: orange;
+        }
+
+        .delete {
+            background: red;
+        }
+
+        textarea {
+            width: 100%;
+            max-width: 450px;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        .pending { color: #d97706; }
+        .approved { color: green; }
+        .rejected { color: red; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>BlogSphere Admin Dashboard</h1>
+
+    <p>Manage and review submitted blogs.</p>
+
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <h2>All Submitted Blogs</h2>
+
+    {% for blog in blogs %}
+
+        <div class="blog-card">
+
+            <h3>{{ blog.title }}</h3>
+
+            <p>Author: {{ blog.author.username }}</p>
+
+            <p>Content: {{ blog.content|truncatewords:40 }}</p>
+
+            <p>
+                Status:
+                <strong class="{{ blog.status }}">
+                    {{ blog.get_status_display }}
+                </strong>
+            </p>
+
+            <small>
+                Submitted: {{ blog.created_at|date:"d M Y" }}
+            </small>
+
+            {% if blog.image %}
+                <p>
+                    <img src="{{ blog.image.url }}"
+                         alt="Blog cover"
+                         style="max-width:200px;">
+                </p>
+            {% endif %}
+
+            {% if blog.status != 'approved' %}
+                <form method="POST"
+                      action="{% url 'approve_blog' blog.id %}">
+                    {% csrf_token %}
+                    <button class="approve" type="submit">
+                        Approve
+                    </button>
+                </form>
+            {% endif %}
+
+            {% if blog.status != 'rejected' %}
+                <form method="POST"
+                      action="{% url 'reject_blog' blog.id %}">
+                    {% csrf_token %}
+
+                    <textarea name="reason"
+                              placeholder="Enter rejection reason"
+                              required></textarea>
+
+                    <button class="reject" type="submit">
+                        Reject
+                    </button>
+                </form>
+            {% endif %}
+
+            <form method="POST"
+                  action="{% url 'delete_blog' blog.id %}"
+                  onsubmit="return confirm('Delete this blog?');">
+
+                {% csrf_token %}
+
+                <button class="delete" type="submit">
+                    Delete
+                </button>
+            </form>
+
+        </div>
+
+    {% empty %}
+
+        <p>No blogs have been submitted yet.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'home' %}">Visit Homepage</a>
+
+</div>
+
+</body>
+</html>
