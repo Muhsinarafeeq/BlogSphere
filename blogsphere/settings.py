@@ -53,6 +53,8 @@ INSTALLED_APPS = [
     'accounts',
     'blogs',
     'dashboard',
+    'cloudinary_storage',
+'cloudinary',
 ]
 
 MIDDLEWARE = [
@@ -153,6 +155,17 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+# Cloudinary media storage
+STORAGES = {
+    'default': {
+        'BACKEND': 'cloudinary_storage.storage.MediaCloudinaryStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
+
+MEDIA_URL = '/media/'
 
 MEDIA_URL = '/media/'
 
