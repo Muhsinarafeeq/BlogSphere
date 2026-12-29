@@ -1,0 +1,235 @@
+
+/* =====================================
+   BLOGSPHERE - DJANGO ADMIN DARK THEME
+===================================== */
+
+:root {
+    color-scheme: dark;
+    --bg: #090a0c;
+    --surface: #141619;
+    --surface-light: #1c2025;
+    --border: #30343b;
+    --text: #f2f3f5;
+    --muted: #a0a6b0;
+    --accent: #c5cbd3;
+}
+
+/* Main background */
+
+html,
+body {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+
+#header {
+    background: #101215 !important;
+    color: var(--text) !important;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 30px;
+}
+
+#site-name a {
+    color: #ffffff !important;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+#user-tools {
+    color: var(--muted) !important;
+}
+
+#user-tools a {
+    color: #ffffff !important;
+}
+
+/* Breadcrumbs */
+
+div.breadcrumbs {
+    background: #191c20 !important;
+    color: var(--muted) !important;
+    border-bottom: 1px solid var(--border);
+}
+
+div.breadcrumbs a {
+    color: #ffffff !important;
+}
+
+/* Main content */
+
+#content {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    padding: 25px 30px;
+}
+
+h1, h2, h3, h4 {
+    color: #ffffff !important;
+}
+
+/* Dashboard modules and changelist */
+
+.module,
+#changelist,
+.inline-group,
+fieldset {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.module caption,
+.module h2,
+.inline-group h2 {
+    background: var(--surface-light) !important;
+    color: #ffffff !important;
+    padding: 13px 16px;
+}
+
+.module table {
+    background: var(--surface) !important;
+}
+
+.module th,
+.module td,
+#changelist table th,
+#changelist table td {
+    border-color: var(--border) !important;
+}
+
+.module th a,
+.module td a,
+#content a {
+    color: #d7dce3;
+}
+
+#content a:hover {
+    color: #ffffff;
+}
+
+/* Tables */
+
+table {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+}
+
+thead th {
+    background: #20242a !important;
+    color: #ffffff !important;
+}
+
+tr:nth-child(even) {
+    background: #191c20 !important;
+}
+
+/* Forms and inputs */
+
+input,
+textarea,
+select,
+.vTextField,
+.vLargeTextField {
+    background: #0d0f12 !important;
+    color: #ffffff !important;
+    border: 1px solid #424750 !important;
+    border-radius: 6px !important;
+    padding: 8px !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #c5cbd3 !important;
+    outline: none;
+}
+
+/* Buttons */
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+    background: #d5d9df !important;
+    color: #101215 !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 9px 16px !important;
+    font-weight: 700;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    background: #ffffff !important;
+}
+
+/* Delete buttons */
+
+.deletelink,
+.deletelink-box a {
+    background: #a83232 !important;
+    color: #ffffff !important;
+    border-radius: 6px;
+}
+
+/* Sidebar filters */
+
+#changelist-filter {
+    background: var(--surface) !important;
+    border-left: 1px solid var(--border);
+}
+
+#changelist-filter h2,
+#changelist-filter h3 {
+    background: var(--surface-light) !important;
+    color: #ffffff !important;
+}
+
+#changelist-filter a {
+    color: #d7dce3 !important;
+}
+
+/* Search */
+
+#toolbar {
+    background: var(--surface) !important;
+    border: 1px solid var(--border);
+    padding: 12px;
+}
+
+/* Messages */
+
+.messagelist li {
+    border-radius: 7px;
+    padding: 12px;
+}
+
+/* Footer */
+
+#footer {
+    color: var(--muted);
+    background: var(--bg);
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+    #content {
+        padding: 15px;
+    }
+
+    #header {
+        padding: 14px;
+    }
+
+    #site-name a {
+        font-size: 17px;
+    }
+}
