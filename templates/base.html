@@ -7,14 +7,11 @@
 
     <title>{% block title %}BlogSphere | Stories That Matter{% endblock %}</title>
 
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
-
         :root {
             --bg: #090a0c;
             --surface: #141619;
@@ -86,6 +83,47 @@
 
         .nav-link:hover {
             color: var(--text) !important;
+        }
+
+        /* PROFILE AT FAR RIGHT */
+
+        .profile-nav {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-left: 12px !important;
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            color: var(--text) !important;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .profile-nav:hover {
+            background: var(--surface-2);
+            color: var(--text) !important;
+        }
+
+        .profile-image {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #aeb7c5;
+        }
+
+        .profile-placeholder {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #343943;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 17px;
         }
 
         /* BUTTONS */
@@ -160,7 +198,6 @@
         /* RESPONSIVE DESIGN */
 
         @media (max-width: 768px) {
-
             .navbar .container {
                 gap: 12px;
             }
@@ -169,8 +206,12 @@
                 margin: 5px 0;
             }
 
+            .profile-nav {
+                width: fit-content;
+                margin-top: 10px;
+                margin-left: 0 !important;
+            }
         }
-
     </style>
 
     {% block extra_css %}{% endblock %}
@@ -230,15 +271,36 @@
                     </a>
 
                     {% if user.is_staff %}
-
                         <a class="nav-link" href="{% url 'admin_dashboard' %}">
                             Admin
                         </a>
-
                     {% endif %}
 
                     <a class="nav-link" href="{% url 'logout' %}">
                         Logout
+                    </a>
+
+                    <!-- PROFILE AT FAR RIGHT -->
+
+                    <a href="{% url 'edit_profile' %}"
+                       class="profile-nav">
+
+                        {% if user.profile.profile_picture %}
+
+                            <img src="{{ user.profile.profile_picture.url }}"
+                                 alt="Profile Picture"
+                                 class="profile-image">
+
+                        {% else %}
+
+                            <span class="profile-placeholder">
+                                👤
+                            </span>
+
+                        {% endif %}
+
+                        <span>{{ user.username }}</span>
+
                     </a>
 
                 {% else %}
@@ -254,7 +316,7 @@
 
                 {% endif %}
 
-                <!-- DARK / LIGHT MODE -->
+                <!-- THEME TOGGLE -->
 
                 <button class="theme-toggle ms-lg-3 mt-2 mt-lg-0"
                         id="themeToggle"
@@ -278,18 +340,12 @@
 
 <main class="container main-content">
 
-    <!-- DJANGO MESSAGES -->
-
     {% if messages %}
-
         {% for message in messages %}
-
             <div class="alert alert-secondary">
                 {{ message }}
             </div>
-
         {% endfor %}
-
     {% endif %}
 
     {% block content %}{% endblock %}
@@ -351,7 +407,6 @@
     });
 
 </script>
-
 
 {% block extra_js %}{% endblock %}
 

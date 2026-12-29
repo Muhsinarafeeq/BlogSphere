@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - BlogSphere</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #101116;
+            color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 35px;
+            background: #1c1d25;
+            border: 1px solid #343541;
+            border-radius: 16px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            color: #ddd;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #41424d;
+            border-radius: 8px;
+            background: #282a35;
+            color: white;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #a5a5ff;
+        }
+
+        .profile-picture {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .profile-picture img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #aaa;
+            margin-bottom: 12px;
+        }
+
+        .button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 8px;
+            background: #7775e8;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #625fe0;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #b8b7ff;
+            text-decoration: none;
+        }
+
+        .message {
+            padding: 12px;
+            background: #263c30;
+            color: #a9f0bd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Your Profile</h1>
+    <p class="subtitle">Personalize your BlogSphere account</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="profile-picture">
+            {% if profile.profile_picture %}
+                <img src="{{ profile.profile_picture.url }}" alt="Profile Picture">
+            {% else %}
+                <p>No profile picture uploaded yet.</p>
+            {% endif %}
+        </div>
+
+        <label>Upload Profile Picture</label>
+        <input type="file" name="profile_picture" accept="image/*">
+
+        <label>First Name</label>
+        <input type="text" name="first_name"
+               value="{{ request.user.first_name }}">
+
+        <label>Last Name</label>
+        <input type="text" name="last_name"
+               value="{{ request.user.last_name }}">
+
+        <label>Email Address</label>
+        <input type="email" name="email"
+               value="{{ request.user.email }}">
+
+        <label>Bio</label>
+        <textarea name="bio" maxlength="500">{{ profile.bio }}</textarea>
+
+        <label>Location</label>
+        <input type="text" name="location"
+               value="{{ profile.location }}">
+
+        <label>Website</label>
+        <input type="url" name="website"
+               value="{{ profile.website }}"
+               placeholder="https://example.com">
+
+        <button type="submit" class="button">
+            Save Profile
+        </button>
+
+    </form>
+
+    <a href="/" class="back-link">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

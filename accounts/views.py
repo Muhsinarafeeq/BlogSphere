@@ -3,7 +3,8 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
-
+from django.contrib.auth.decorators import login_required
+from .models import UserProfile
 
 def register_view(request):
 
@@ -59,3 +60,32 @@ def login_view(request):
 def logout_view(request):
     logout(request)
     return redirect('login')
+@login_required
+def edit_profile_view(request):
+
+    profile, created = UserProfile.objects.get_or_create(
+        user=request.user
+    )
+
+    if request.method == 'POST':
+
+        request.user.first_name = request.POST.get('first_name', '')
+        request.user.last_name = request.POST.get('last_name', '')
+        request.user.email = request.POST.get('email', '')
+        request.user.save()
+
+        profile.bio = request.POST.get('bio', '')
+        profile.location = request.POST.get('location', '')
+        profile.website = request.POST.get('website', '')
+
+        if request.FILES.get('profile_picture'):
+            profile.profile_picture = request.FILES['profile_picture']
+
+        profile.save()
+
+        messages.success(request, 'Profile updated successfully!')
+        return redirect('edit_profile')
+
+    return render(request, 'accounts/edit_profile.html', {
+        'profile': profile
+    })
